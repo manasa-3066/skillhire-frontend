@@ -38,8 +38,8 @@ export default function Login() {
 
   const onSubmit = async (values) => {
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/login", values);
-
+    //  const res = await axios.post("http://localhost:5000/api/auth/login", values);
+        const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, values);
       const { token, user } = res.data;
       login(token, user);
       setUnverifiedEmail("");
@@ -60,7 +60,7 @@ export default function Login() {
 
     try {
       setIsResending(true);
-      const response = await axios.post("http://localhost:5000/api/auth/resend-verification", {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/resend-verification`, {
         email: unverifiedEmail,
       });
       toast.success(response.data?.message || "Verification email sent.");

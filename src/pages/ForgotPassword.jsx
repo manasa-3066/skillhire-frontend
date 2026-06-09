@@ -8,7 +8,8 @@ import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
 
-const API_BASE = "http://localhost:5000/api/auth";
+//const API_BASE = "http://localhost:5000/api/auth";
+const API_BASE = `${import.meta.env.VITE_API_URL}/api/auth`;
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");

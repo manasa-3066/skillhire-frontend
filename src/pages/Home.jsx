@@ -6,7 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import CounterCard from "../components/CounterCard";
 
 export default function Home() {
-  const { isAuthenticated, logout } = useAuth();
+  const { isAuthenticated} = useAuth();
 const impactStats = [
   {
     label: "Active Freelancers",
@@ -94,9 +94,7 @@ const howItWorksCards = [
 
 
   // If a token exists when landing on home, clear it so user starts logged out
-  useEffect(() => {
-    if (isAuthenticated) logout();
-  }, [isAuthenticated, logout]);
+ 
 
   // Add reveal animation as sections enter the viewport.
   
@@ -141,26 +139,26 @@ return (
 
       <div className="mx-auto grid max-w-6xl gap-12 px-6 pb-16 pt-14 md:grid-cols-2 md:items-center md:pb-24 md:pt-20">
         <div className="relative z-10 space-y-6">
-          <span className="inline-flex items-center rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-300 backdrop-blur">
-  🚀 Freelancing Made Simple
+          <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
+  🚀 Connect • Collaborate • Grow
 </span>
 
-          <h1 className="text-5xl font-extrabold leading-tight md:text-7xl">
-  Find Work.
+<h1 className="text-5xl font-extrabold leading-tight md:text-7xl">
+  Launch Your
   <br />
-  <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-transparent">
-    Build Experience.
+  <span className="bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">
+    Freelance Career
   </span>
   <br />
-  Get Hired.
+  Faster.
 </h1>
 
-          <p className="max-w-xl text-lg leading-relaxed text-slate-600">
-            SkillHire connects students and beginner Freelancers with startups,
-            businesses, and project creators. Discover gigs, collaborate with
-            clients, and build real-world experience while growing your portfolio.
-          </p>
-
+<p className="max-w-xl text-lg leading-relaxed text-slate-600">
+  SkillHire helps students and aspiring freelancers connect with startups,
+  businesses, and project creators. Gain practical experience, build a
+  strong portfolio, collaborate with real clients, and accelerate your
+  career journey.
+</p>
           <div className="flex flex-wrap gap-4">
             <Link
               to="/register"
@@ -176,9 +174,21 @@ return (
               Hire Talent
             </Link>
           </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+  {["React", "Node.js", "Java", "MongoDB", "Python", "UI/UX"].map(
+    (skill) => (
+      <span
+        key={skill}
+        className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:scale-105"
+      >
+        {skill}
+      </span>
+    )
+  )}
+</div>
         </div>
 
-        <div className="relative z-10 min-h-[520px] overflow-hidden rounded-[32px] border border-slate-700 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
+        <div className="relative z-10 min-h-[520px] overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-[0_20px_80px_rgba(0,0,0,0.08)]">
           <div className="h-2 w-full bg-gradient-to-r from-orange-200 via-sky-200 to-emerald-200" />
           <div className="p-8 md:p-10">
             <p className="mb-6 text-sm font-medium uppercase tracking-wide text-slate-500">
@@ -213,8 +223,9 @@ return (
     >
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <div className="mb-10 text-center">
-          <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">How it Works
-          </h2>
+          <h2 className="text-4xl font-bold text-slate-900 md:text-5xl">
+  Your Journey on SkillHire
+</h2>
 
           <p className="mx-auto mt-3 max-w-2xl text-slate-600">
             A smooth workflow for Freelancers and clients to discover each
@@ -222,7 +233,7 @@ return (
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+        <div className="mx-auto max-w-4xl space-y-6">
           {howItWorksCards.map((item, index) => (
             <article
               key={item.step}
@@ -231,7 +242,9 @@ return (
               <div className={`h-1.5 w-full bg-gradient-to-r ${item.accent}`} />
 
               <div className="p-6">
-                <p className="mb-3 text-4xl font-bold text-cyan-600">{item.step}</p>
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-cyan-100 text-xl font-bold text-cyan-700">
+  {item.step}
+</div>
                 <h3 className="mb-2 text-xl font-bold text-slate-900">
                   {item.title}
                 </h3>
@@ -277,19 +290,27 @@ return (
         </div>
       </div>
     </motion.section>
-
+    <div className="border-y border-slate-200 bg-white py-6">
+  <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-6 px-6 text-sm font-semibold text-slate-500">
+    <span>React</span>
+    <span>Node.js</span>
+    <span>MongoDB</span>
+    <span>Java</span>
+    <span>Python</span>
+    <span>Real-Time Messaging</span>
+  </div>
+</div>
     <section className="bg-gradient-to-r from-blue-50 via-sky-50 to-indigo-50 py-16">
       <div className="mx-auto max-w-6xl px-6">
         <div className="rounded-3xl border border-blue-200 p-10">
           <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">
-              Built For The Next Generation Of Talent
-          </h2>
+  Ready To Build Your Freelance Journey?
+</h2>
 
           <p className="mt-4 max-w-3xl text-slate-700">
-            Many students and beginner Freelancers struggle to find meaningful
-            opportunities due to lack of experience, while startups and
-            businesses struggle to find affordable talent. SkillHire bridges
-            this gap through skill-based matching and seamless collaboration.
+           Whether you're a student looking for real-world experience or a client
+searching for skilled talent, SkillHire helps you connect, collaborate,
+and grow through meaningful projects.
           </p>
 
           <div className="mt-6 flex gap-4">

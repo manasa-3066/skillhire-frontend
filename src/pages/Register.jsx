@@ -14,7 +14,7 @@ import { Tabs, TabsList, TabsTrigger } from "../components/ui/tabs";
 
 const registerSchema = z
   .object({
-    role: z.enum(["Volunteer", "NGO"]),
+    role: z.enum(["volunteer", "ngo"]),
     // Common fields
     email: z.email("Enter a valid email"),
     password: z.string().min(8, "Password must be at least 8 characters"),
@@ -39,7 +39,7 @@ const registerSchema = z
       });
     }
 
-    if (data.role === "Volunteer") {
+    if (data.role === "volunteer") {
       if (!data.fullName || !data.fullName.trim()) {
         ctx.addIssue({
           path: ["fullName"],
@@ -63,7 +63,7 @@ const registerSchema = z
       }
     }
 
-    if (data.role === "NGO") {
+    if (data.role === "ngo") {
       if (!data.organizationName || !data.organizationName.trim()) {
         ctx.addIssue({
           path: ["organizationName"],
@@ -100,7 +100,7 @@ export default function Register() {
   } = useForm({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      role: "Volunteer",
+      role: "volunteer",
       fullName: "",
       email: "",
       password: "",
@@ -118,6 +118,8 @@ export default function Register() {
   const role = watch("role");
 
   const onSubmit = async (formValues) => {
+    console.log("REGISTER CLICKED");
+    console.log(formValues);
     try {
       const payload = {
         email: formValues.email,
@@ -128,7 +130,7 @@ export default function Register() {
       };
 
       // Add role-specific fields
-      if (formValues.role === "Volunteer") {
+      if (formValues.role === "volunteer") {
         payload.name = formValues.fullName;
         payload.skills = formValues.skills
           ? formValues.skills.split(",").map((item) => item.trim()).filter(Boolean)
@@ -141,10 +143,13 @@ export default function Register() {
         payload.website_url = formValues.website;
       }
 
-      const response = await axios.post("http://localhost:5000/api/auth/register", payload);
+      const response = await axios.post(
+  `${import.meta.env.VITE_API_URL}/api/auth/register`,
+  payload
+);
 
-      toast.success(response.data?.message || "Account created. Please verify your email.");
-      navigate(`/verify-email?email=${encodeURIComponent(formValues.email)}&sent=1`);
+      toast.success("Account created successfully");
+navigate("/login");
     } catch (err) {
       const msg = err.response?.data?.message || "Registration failed";
       toast.error(msg);
